@@ -1,5 +1,3 @@
-import "../utilities";
-
 export function day00a(input: string) {
   return 123;
 }

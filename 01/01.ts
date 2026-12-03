@@ -1,5 +1,3 @@
-import "../utilities";
-
 export function day01(input: string, partB: boolean = false) {
   return input
     .lines()

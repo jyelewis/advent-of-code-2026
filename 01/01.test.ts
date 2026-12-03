@@ -1,6 +1,7 @@
 import { describe, it } from "node:test";
 import fs from "fs";
 import assert from "node:assert";
+import "../utilities";
 import { day01 } from "./01";
 
 describe("day01", () => {

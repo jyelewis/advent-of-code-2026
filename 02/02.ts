@@ -1,5 +1,3 @@
-import "../utilities";
-
 export function day02a(input: string) {
   let currentColour = "r";
 
