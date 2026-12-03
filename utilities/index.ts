@@ -1,6 +1,7 @@
 // global augmentations
 import "./stringExtensions";
 import "./arrayExtensions";
+import "./globals";
 
 // mvps
 export { range } from "./range";
