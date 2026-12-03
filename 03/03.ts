@@ -1,13 +1,13 @@
 export function day03(input: string) {
-  const grid = input.toGrid();
+  const trees = input.toGrid().positions.filter((p) => p.value === "#");
 
   let numStraightSquares = 0; // part a
   let numAllSquares = 0; // part b
 
   // for each top-left corner tree
-  for (const tl of grid.positions.filter((p) => p.value === "#")) {
+  for (const tl of trees) {
     // trial every other tree as a top-right candidate
-    for (const tr of grid.positions.filter((p) => !p.equals(tl) && p.value === "#")) {
+    for (const tr of trees.filter((p) => !p.equals(tl))) {
       // use the distance & angle between these two trees to find the other corners of our potential square
       const dx = tr.x - tl.x;
       const dy = tr.y - tl.y;
