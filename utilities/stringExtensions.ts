@@ -1,11 +1,13 @@
 // its a crime I know, but for AOC some QOL enhancements go a long way
 import assert from "node:assert";
+import { Grid } from "./Grid";
 
 declare global {
   interface String {
     lines(): string[];
     chars(): string[];
     toInt(): number;
+    toGrid(): Grid<string>;
   }
 }
 
@@ -27,6 +29,10 @@ String.prototype.toInt = function (): number {
 
   assert(!Number.isNaN(val), `String "${this}" parsed as NaN`);
   return val;
+};
+
+String.prototype.toGrid = function (): Grid<string> {
+  return Grid.fromString(this as string);
 };
 
 export {};

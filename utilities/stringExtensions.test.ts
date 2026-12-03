@@ -1,6 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert";
 import "./stringExtensions";
+import { Position } from "./Position";
 
 describe("String extensions", () => {
   describe("lines", () => {
@@ -159,5 +160,12 @@ describe("String extensions", () => {
       assert.throws(() => "123abc".toInt(), /is not made up of only base10 number characters/);
       assert.throws(() => "-123-123".toInt(), /is not made up of only base10 number characters/);
     });
+  });
+
+  describe("toGrid", () => {
+    const grid = "123\n456\n789".toGrid();
+    assert.equal(grid.width, 3);
+    assert.equal(grid.height, 3);
+    assert.equal(grid.valueAt(new Position(1, 1)), 5);
   });
 });
