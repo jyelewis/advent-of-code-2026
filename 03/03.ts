@@ -1,30 +1,8 @@
-export function day03a(input: string) {
+export function day03(input: string) {
   const grid = input.toGrid();
 
-  return (
-    grid.positions
-      // for each tree, check if it is the top-left of a valid square
-      .filter((p) => p.value === "#")
-      .map((tl) => {
-        // check every square size between 1 and the edge of our grid
-        const maxSquareSize = Math.min(grid.width - tl.x - 1, grid.height - tl.y - 1);
-        return range(1, maxSquareSize).count((squareSize) => {
-          // make a square from our top-left & square size
-          const tr = tl.move(Direction.RIGHT, squareSize);
-          const br = tl.move(Direction.DOWN_RIGHT, squareSize);
-          const bl = tl.move(Direction.DOWN, squareSize);
-
-          // check we have a tree in all 4 corners
-          return tr.value === "#" && br.value === "#" && bl.value === "#";
-        });
-      })
-      .sum()
-  );
-}
-
-export function day03b(input: string) {
-  const grid = input.toGrid();
-  let numSquares = 0;
+  let numStraightSquares = 0; // part a
+  let numAllSquares = 0; // part b
 
   // for each top-left corner tree
   for (const tl of grid.positions.filter((p) => p.value === "#")) {
@@ -40,11 +18,19 @@ export function day03b(input: string) {
 
       // our tl & tr corners are already trees, so if bl & br are then we have a valid (potentially rotated) square!
       if (bl?.value === "#" && br?.value === "#") {
-        numSquares++;
+        numAllSquares++;
+
+        // part a only cares about the square squares
+        if (dx === 0 || dy === 0) {
+          numStraightSquares++;
+        }
       }
     }
   }
 
   // jank but because we trial every rotation we end up counting each square 4 times (for each orientation)
-  return numSquares / 4;
+  return {
+    partA: numStraightSquares / 4,
+    partB: numAllSquares / 4,
+  };
 }
