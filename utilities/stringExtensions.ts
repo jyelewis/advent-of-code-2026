@@ -1,6 +1,7 @@
 // its a crime I know, but for AOC some QOL enhancements go a long way
 import assert from "node:assert";
 import { Grid } from "./Grid";
+import { sscanf } from "./sscanf";
 
 declare global {
   interface String {
@@ -8,6 +9,7 @@ declare global {
     chars(): string[];
     toInt(): number;
     toGrid(): Grid<string>;
+    sscanf(staticSections: TemplateStringsArray, ...types: any[]): () => any[];
   }
 }
 
@@ -33,6 +35,12 @@ String.prototype.toInt = function (): number {
 
 String.prototype.toGrid = function (): Grid<string> {
   return Grid.fromString(this as string);
+};
+
+String.prototype.sscanf = function (staticSections: TemplateStringsArray, ...types: any[]) {
+  return (): any[] => {
+    return sscanf(staticSections, ...types)(this as string);
+  };
 };
 
 export {};

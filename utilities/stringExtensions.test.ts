@@ -168,4 +168,10 @@ describe("String extensions", () => {
     assert.equal(grid.height, 3);
     assert.equal(grid.valueAt(new Position(1, 1)), 5);
   });
+
+  describe("inline sscanf", () => {
+    const [a, b] = "a: 1, b: 2".sscanf`a: ${Number}, b: ${Number}`();
+    assert.equal(a, 1);
+    assert.equal(b, 2);
+  });
 });
