@@ -2,30 +2,29 @@ export class Direction {
   constructor(
     public dx: number,
     public dy: number,
-  ) {}
+  ) {
+    if (dx === 0 && dy === 0) {
+      throw new Error("Invalid direction [dx: 0; dy: 0]");
+    }
+
+    // snap to defaults where possible so we can check with dir === Direction.UP
+    if (Direction.UP && this.equals(Direction.UP)) return Direction.UP;
+    if (Direction.RIGHT && this.equals(Direction.RIGHT)) return Direction.RIGHT;
+    if (Direction.DOWN && this.equals(Direction.DOWN)) return Direction.DOWN;
+    if (Direction.LEFT && this.equals(Direction.LEFT)) return Direction.LEFT;
+    return this;
+  }
 
   rotate90CW() {
-    if (this.equals(Direction.UP)) return Direction.RIGHT;
-    if (this.equals(Direction.RIGHT)) return Direction.DOWN;
-    if (this.equals(Direction.DOWN)) return Direction.LEFT;
-    if (this.equals(Direction.LEFT)) return Direction.UP;
-    throw new Error(`Cannot rotate non-cardinal direction ${this.toString()}`);
+    return new Direction(-this.dy, this.dx);
   }
 
   rotate90CCW() {
-    if (this.equals(Direction.UP)) return Direction.LEFT;
-    if (this.equals(Direction.LEFT)) return Direction.DOWN;
-    if (this.equals(Direction.DOWN)) return Direction.RIGHT;
-    if (this.equals(Direction.RIGHT)) return Direction.UP;
-    throw new Error(`Cannot rotate non-cardinal direction ${this.toString()}`);
+    return new Direction(this.dy, -this.dx);
   }
 
   rotate180() {
-    if (this.equals(Direction.UP)) return Direction.DOWN;
-    if (this.equals(Direction.RIGHT)) return Direction.LEFT;
-    if (this.equals(Direction.DOWN)) return Direction.UP;
-    if (this.equals(Direction.LEFT)) return Direction.RIGHT;
-    throw new Error(`Cannot rotate non-cardinal direction ${this.toString()}`);
+    return new Direction(-this.dx, -this.dy);
   }
 
   toString() {
@@ -43,6 +42,10 @@ export class Direction {
 
   equals(other: Direction) {
     return this.dx === other.dx && this.dy === other.dy;
+  }
+
+  get isStraight() {
+    return this.dx === 0 || this.dy === 0;
   }
 
   static fromChar(directionChar: string): Direction {

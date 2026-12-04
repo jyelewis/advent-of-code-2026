@@ -16,8 +16,11 @@ describe("Direction", () => {
     it("should rotate LEFT to UP", () => {
       assert.deepStrictEqual(Direction.LEFT.rotate90CW(), Direction.UP);
     });
-    it("should throw for non-cardinal directions", () => {
-      assert.throws(() => Direction.UP_LEFT.rotate90CW(), /Cannot rotate non-cardinal direction/);
+    it("should rotate non-cardinal directions", () => {
+      const dir = new Direction(-1, -1);
+      const rotated = dir.rotate90CW();
+      assert.deepStrictEqual(rotated.dx, 1);
+      assert.deepStrictEqual(rotated.dy, -1);
     });
   });
 
@@ -34,8 +37,11 @@ describe("Direction", () => {
     it("should rotate RIGHT to UP", () => {
       assert.deepStrictEqual(Direction.RIGHT.rotate90CCW(), Direction.UP);
     });
-    it("should throw for non-cardinal directions", () => {
-      assert.throws(() => Direction.UP_LEFT.rotate90CCW(), /Cannot rotate non-cardinal direction/);
+    it("should rotate non-cardinal directions", () => {
+      const dir = new Direction(1, -1);
+      const rotated = dir.rotate90CCW();
+      assert.deepStrictEqual(rotated.dx, -1);
+      assert.deepStrictEqual(rotated.dy, -1);
     });
   });
 
@@ -52,8 +58,37 @@ describe("Direction", () => {
     it("should rotate RIGHT to LEFT", () => {
       assert.deepStrictEqual(Direction.RIGHT.rotate180(), Direction.LEFT);
     });
-    it("should throw for non-cardinal directions", () => {
-      assert.throws(() => Direction.UP_LEFT.rotate180(), /Cannot rotate non-cardinal direction/);
+    it("should rotate non-cardinal directions", () => {
+      const dir = new Direction(5, -3);
+      const rotated = dir.rotate180();
+      assert.deepStrictEqual(rotated.dx, -5);
+      assert.deepStrictEqual(rotated.dy, 3);
+    });
+  });
+
+  describe("Other stuff", () => {
+    it("Doesn't allow 0,0 directions", () => {
+      assert.throws(() => new Direction(0, 0));
+    });
+
+    it("Checks equality", () => {
+      const d1 = new Direction(1, 2);
+      const d2 = new Direction(1, 2);
+      const d3 = new Direction(2, 1);
+
+      assert.equal(d1.equals(d2), true);
+      assert.equal(d2.equals(d1), true);
+      assert.equal(d1.equals(d3), false);
+    });
+
+    it("Generates keys", () => {
+      const d1 = new Direction(1, 2);
+      const d2 = new Direction(2, 1);
+      const d3 = new Direction(-5, 16);
+
+      assert.equal(d1.key, "1,2");
+      assert.equal(d2.key, "2,1");
+      assert.equal(d3.key, "-5,16");
     });
   });
 

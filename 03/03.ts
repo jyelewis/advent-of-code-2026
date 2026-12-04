@@ -7,21 +7,20 @@ export function day03(input: string) {
   // for each top-left corner tree
   for (const tl of trees) {
     // trial every other tree as a top-right candidate
-    for (const tr of trees.filter((p) => !p.equals(tl))) {
+    for (const tr of trees.filter((tr) => tr !== tl)) {
       // use the distance & angle between these two trees to find the other corners of our potential square
-      const dx = tr.x - tl.x;
-      const dy = tr.y - tl.y;
+      const dir = new Direction(tr.x - tl.x, tr.y - tl.y);
 
-      // trust me bro (proof is written on scrap paper)
-      const bl = tl.moveOrNull(new Direction(-dy, dx));
-      const br = tl.moveOrNull(new Direction(dx - dy, dy + dx));
+      // look downwards from our tl & tr positions, do we have bl & br there?
+      const bl = tl.moveOrNull(dir.rotate90CW());
+      const br = tr.moveOrNull(dir.rotate90CW());
 
       // our tl & tr corners are already trees, so if bl & br are then we have a valid (potentially rotated) square!
       if (bl?.value === "#" && br?.value === "#") {
         numAllSquares++;
 
         // part a only cares about the square squares
-        if (dx === 0 || dy === 0) {
+        if (dir.isStraight) {
           numStraightSquares++;
         }
       }
