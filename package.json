@@ -19,6 +19,7 @@
     "@types/node": "^26.6.7",
     "prettier": "^3.10.1",
     "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "yalps": "^0.6.4"
   }
 }
