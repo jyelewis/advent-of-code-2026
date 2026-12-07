@@ -250,6 +250,17 @@ describe("Grid", () => {
       assert.throws(() => grid.setValue(new Position(5, 5), 10));
     });
   });
+
+  describe("contains", () => {
+    it("Should check values exist in grid", () => {
+      const grid = Grid.fromSize(2, 2, 0);
+      grid.setValue(new Position(0, 0), 1);
+      grid.setValue(new Position(1, 1), 2);
+      assert.equal(grid.contains(1), true);
+      assert.equal(grid.contains(2), true);
+      assert.equal(grid.contains(3), false);
+    });
+  });
 });
 
 describe("GridPosition", () => {

@@ -150,6 +150,10 @@ export class Grid<PosValue> {
     this.items[pos.y][pos.x] = value;
   }
 
+  contains(value: PosValue): boolean {
+    return this.positions.some((pos) => pos.value === value);
+  }
+
   print() {
     for (const row of this.items) {
       console.log(row.join(""));
