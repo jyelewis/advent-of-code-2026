@@ -16,7 +16,7 @@ describe("day06", () => {
         2: new Position(10, 22),
         3: new Position(12, 20),
       },
-      7,
+      "7",
     );
     assert.equal(partA, 6);
     assert.equal(partB, "12,22");
@@ -30,7 +30,7 @@ describe("day06", () => {
         2: new Position(29, 59),
         3: new Position(56, 35),
       },
-      2026,
+      "2026",
     );
     assert.equal(partA, 930);
     assert.equal(partB, "32,44");

@@ -1,37 +1,31 @@
 import { Grid, Position } from "../utilities";
 
-export function day06(input: string, publishedCoords: Record<number, Position>, targetLight: number) {
+export function day06(input: string, publishedCoords: Record<number, Position>, targetLight: string) {
   // parse input & store a list of every light + each lights connections
-  const lightConnections = new Map<number, number[]>();
+  const lightConnections: Record<string, string[]> = {};
   input.lines().forEach((line) => {
-    const [fromStr, toStr] = line.split("-");
-    const from = fromStr.toInt();
-    toStr
-      .split(",")
-      .map((x) => x.toInt())
-      .forEach((to) => {
-        lightConnections.set(from, (lightConnections.get(from) || []).concat([to]));
-        lightConnections.set(to, (lightConnections.get(to) || []).concat([from]));
-      });
+    const [from, toStr] = line.split("-");
+    toStr.split(",").forEach((to) => {
+      lightConnections[from] = (lightConnections[from] || []).concat([to]);
+      lightConnections[to] = (lightConnections[to] || []).concat([from]);
+    });
   });
 
   // calculate the grid size based on the number of lights, and set up a grid that we can start populating
-  const gridSize = Math.sqrt(lightConnections.size);
-  const grid = Grid.fromSize<null | number>(gridSize, gridSize, null);
+  const gridSize = Math.sqrt(Object.keys(lightConnections).length);
+  const grid = Grid.fromSize(gridSize, gridSize, "");
 
   // populate the top most row of our grid, by picking a corner and working across from left to right
   // we start at the first corner we find, by looking for lights with only 2 connections (like a corner puzzle piece)
-  let currentLight = lightConnections
-    .entries()
-    .filter(([, neighbours]) => neighbours.length === 2)
-    .find(([node]) => node)![0];
+  const firstCorner = Object.entries(lightConnections).find(([, neighbours]) => neighbours.length === 2)![0];
+  let currentLight = firstCorner;
   for (const x of range(grid.width)) {
     grid.setValue(new Position(x, 0), currentLight);
 
     // take another step, find the next item for our top row
-    currentLight = lightConnections.get(currentLight)!.find((n) => {
-      const isAlreadyInGrid = grid.contains(n);
-      const isEdgePiece = lightConnections.get(n)!.length <= 3;
+    currentLight = lightConnections[currentLight].find((neighbourLight) => {
+      const isAlreadyInGrid = grid.contains(neighbourLight);
+      const isEdgePiece = lightConnections[neighbourLight].length <= 3;
       return !isAlreadyInGrid && isEdgePiece;
     })!;
   }
@@ -42,7 +36,7 @@ export function day06(input: string, publishedCoords: Record<number, Position>, 
     for (const x of range(grid.width)) {
       const lightAboveUs = grid.valueAt(new Position(x, y - 1))!;
       // find the only connection from the light above us that is not in the grid yet, that must be us
-      const lightHere = lightConnections.get(lightAboveUs)!.findOne((n) => !grid.contains(n));
+      const lightHere = lightConnections[lightAboveUs].findOne((neighbourLight) => !grid.contains(neighbourLight));
 
       grid.setValue(new Position(x, y), lightHere);
     }
@@ -50,9 +44,9 @@ export function day06(input: string, publishedCoords: Record<number, Position>, 
 
   // construct a transformer between the coords we're given, and the local coords we've measured
   const localCoords: Record<number, Position> = {
-    1: grid.positions.findOne((x) => x.value === 1),
-    2: grid.positions.findOne((x) => x.value === 2),
-    3: grid.positions.findOne((x) => x.value === 3),
+    1: grid.positions.findOne((x) => x.value === "1"),
+    2: grid.positions.findOne((x) => x.value === "2"),
+    3: grid.positions.findOne((x) => x.value === "3"),
   };
 
   // brute force because I ain't no :fred-greer:
