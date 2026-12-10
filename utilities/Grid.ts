@@ -154,6 +154,12 @@ export class Grid<PosValue> {
     return this.positions.some((pos) => pos.value === value);
   }
 
+  clone(): Grid<PosValue> {
+    const clonedItems = this.items.map((row) => row.slice());
+
+    return new Grid(clonedItems);
+  }
+
   print() {
     for (const row of this.items) {
       console.log(row.join(""));
